@@ -1,4 +1,5 @@
 import email, smtplib, ssl
+import os
 import sys
 from email import encoders
 from email.mime.base import MIMEBase
@@ -35,7 +36,8 @@ def get_attachment_part():
 				encoders.encode_base64(part)
 				part.add_header(
 					"Content-Disposition",
-					f"attachment; filename= {filename}",
+					"attachment",
+					filename=os.path.basename(filename),
 				)
 				return part
 
