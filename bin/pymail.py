@@ -52,14 +52,12 @@ def main():
 	subject = input('Enter Subject: ')
 	body = input('Enter Body: ')
 
-	# Create a multipart message and set headers
-	message = MIMEMultipart()
-	message["From"] = sender_email
-	message["Subject"] = subject
-	#filename = "github.pdf"  # In same directory as script
-
 	for i in range(len(receivers_email_list)):
 
+		# Keep headers and attachments separate for each receiver.
+		message = MIMEMultipart()
+		message["From"] = sender_email
+		message["Subject"] = subject
 		message["To"] = receivers_email_list[i]
 		
 		# Add body to email
