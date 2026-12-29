@@ -52,16 +52,16 @@ def main():
 	subject = input('Enter Subject: ')
 	body = input('Enter Body: ')
 
-	# Create a multipart message and set headers
-	message = MIMEMultipart()
-	message["From"] = sender_email
-	message["Subject"] = subject
-	#filename = "github.pdf"  # In same directory as script
-
 	for i in range(len(receivers_email_list)):
 
+		# Build a new message for every receiver so that headers, body and
+		# attachments from previous iterations are never reused.
+		message = MIMEMultipart()
+		message["From"] = sender_email
 		message["To"] = receivers_email_list[i]
-		
+		message["Subject"] = subject
+		#filename = "github.pdf"  # In same directory as script
+
 		# Add body to email
 		message.attach(MIMEText(body, "plain"))
 
