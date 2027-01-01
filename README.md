@@ -19,8 +19,13 @@ Install the script by running `python setup.py install`
 
 Just type:
 ```
-pymail.py [senders-email-address] [senders-password]
+pymail.py [senders-email-address]
 ```
+
+The password is never passed on the command line, because other local users
+could read it from the process list and it would be saved in your shell
+history. pymail asks for it at a hidden prompt. To skip the prompt, set the
+`PYMAIL_PASSWORD` environment variable instead.
 
 After successful execution you will get a confirmation message:
 ```

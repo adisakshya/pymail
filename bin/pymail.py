@@ -1,4 +1,6 @@
 import email, smtplib, ssl
+import getpass
+import os
 import sys
 from email import encoders
 from email.mime.base import MIMEBase
@@ -7,7 +9,20 @@ from email.mime.text import MIMEText
 
 def get_sender_details():
 
-	return sys.argv[1], sys.argv[2]
+	# The password must never be a command-line argument: it would be visible
+	# to other local users via ps or /proc and be saved in shell history.
+	if len(sys.argv) != 2:
+		sys.exit(
+			"Usage: pymail.py [senders-email-address]\n"
+			"The password is no longer accepted as an argument. Set the "
+			"PYMAIL_PASSWORD environment variable or enter it at the prompt."
+		)
+
+	password = os.environ.get('PYMAIL_PASSWORD')
+	if not password:
+		password = getpass.getpass('Enter Password: ')
+
+	return sys.argv[1], password
 
 def get_receiver_email_list():
 
